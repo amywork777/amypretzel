@@ -15,7 +15,7 @@ export type SoftwareProject = {
   body: string;
   tags?: string[];
   demos?: SoftwareDemo[];
-  links?: { label: string; href: string }[];
+  links?: { label: string; href: string; embed?: boolean }[];
   /** Photos shown in pairs after the text, e.g. the real thing in use. An
       .mp4 plays as a short muted loop, with the .webp of the same name as
       its poster. */
@@ -281,11 +281,16 @@ Website and GitHub below.`,
 
 An iPad can't drive a USB printer, so a small Mac or Raspberry Pi sits in the middle. The iPad page does everything people see, from the camera and countdown to turning the photo into printer dots. The server only passes the finished label to the printer over USB, with no printer driver.
 
-It's built for someone who isn't technical to run at an event: double-click Start Booth on the Mac, open one address on the iPad, and lock it to the booth.`,
+It's built for someone who isn't technical to run at an event: double-click Start Booth on the Mac, open one address on the iPad, and lock it to the booth.
+
+### first outing
+
+It debuted at Menmin Made's booth at SJ Made Holiday Fair on Nov 25, 2026. Menmin designed and laser-cut the birch plywood enclosure; I made the iPad app. A free black-and-white sticker photo with a $10+ purchase, a little keepsake from the fair.`,
         tags: ["Python", "iPad", "Thermal printing"],
         photos: ["/software/selfie-booth/booth.webp", "/software/selfie-booth/print.webp"],
         links: [
           { label: "GitHub", href: "https://github.com/amywork777/selfie-booth" },
+          { label: "watch it at the fair", href: "https://www.instagram.com/reel/DgL0zD7ynWv/", embed: false },
         ],
       },
     ],

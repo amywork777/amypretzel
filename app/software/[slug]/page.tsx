@@ -70,9 +70,11 @@ export default async function SoftwareProjectPage({
       : { kind: "frame", src: demo.src, height: demo.height ?? 560, label: demo.label, href, domain };
   });
   const { embeds, rest: otherLinks } = splitLinks(
-    project.links?.map(l => ({ label: l.label, url: l.href })),
+    project.links?.filter(l => l.embed !== false).map(l => ({ label: l.label, url: l.href })),
     [...(project.demos ?? []).map(d => d.src), ...(picture?.site ? [picture.site] : [])]
   );
+
+  otherLinks.push(...(project.links ?? []).filter(l => l.embed === false).map(l => ({ label: l.label, url: l.href })));
 
   const jsonLd = {
     "@context": "https://schema.org",
